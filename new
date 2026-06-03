@@ -1,0 +1,84 @@
+import pygame
+
+# Initialize Pygame
+pygame.init()
+
+# Screen dimensions
+WIDTH = 800
+HEIGHT = 800
+
+# Create game window
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Ball Game")
+
+# Colors
+PURPLE = (128, 0, 140)
+GREEN = (0, 255, 0)
+
+
+# Ball class
+class Ball:
+    def __init__(self, x, y, radius, color):
+        self.x = x
+        self.y = y
+        self.radius = radius
+        self.color = color
+        self.speed = 5
+
+    def move(self, keys):
+        if keys[pygame.K_LEFT]:
+            self.x -= self.speed
+
+        if keys[pygame.K_RIGHT]:
+            self.x += self.speed
+
+        if keys[pygame.K_UP]:
+            self.y -= self.speed
+
+        if keys[pygame.K_DOWN]:
+            self.y += self.speed
+
+        # Keep the ball inside the screen
+        self.x = max(self.radius, min(WIDTH - self.radius, self.x))
+        self.y = max(self.radius, min(HEIGHT - self.radius, self.y))
+
+    def draw(self, surface):
+        pygame.draw.circle(
+            surface,
+            self.color,
+            (int(self.x), int(self.y)),
+            self.radius
+        )
+
+
+# Create ball at the center of the screen
+ball = Ball(WIDTH // 2, HEIGHT // 2, 20, GREEN)
+
+# Game clock
+clock = pygame.time.Clock()
+
+# Main game loop
+running = True
+
+while running:
+    clock.tick(60)  # FPS
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # Get keyboard input
+    keys = pygame.key.get_pressed()
+
+    # Move the ball
+    ball.move(keys)
+
+    # Draw everything
+    screen.fill(PURPLE)
+    ball.draw(screen)
+
+    # Update display
+    pygame.display.update()
+
+# Quit game
+pygame.quit()
